@@ -1,0 +1,18 @@
+FROM php:8.3-cli
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      git curl ca-certificates unzip libonig-dev nodejs npm \
+    && docker-php-ext-install mbstring \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN useradd -m -u 1000 -s /bin/bash agent \
+    && mkdir -p /home/agent/.config/devin \
+    && chown -R agent:agent /home/agent
+
+USER agent
+WORKDIR /home/agent
+ENV PATH="/home/agent/.local/bin:$PATH"
+RUN (curl -fsSL https://cli.devin.ai/install.sh | bash || true) \
+    && test -x /home/agent/.local/bin/devin
+
+WORKDIR /var/www/html

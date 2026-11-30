@@ -1,0 +1,12 @@
+{
+  "name": "devin-agent",
+  "build": {
+    "dockerfile": "Dockerfile.devin"
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/var/www/html,type=bind",
+  "workspaceFolder": "/var/www/html",
+  "remoteUser": "agent",
+  "mounts": [
+    "source=devin-auth,target=/home/agent/.config/devin,type=volume"
+  ]
+}

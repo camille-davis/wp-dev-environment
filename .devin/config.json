@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "deny": [
+      "Exec(dd)",
+      "Exec(mkfs)",
+      "Exec(shred)",
+      "Exec(git push)",
+      "Exec(git reset)",
+      "Exec(git rebase)",
+      "Exec(git clean)",
+      "Write(.git/**)",
+      "Write(/etc/**)",
+      "Write(/usr/**)",
+      "Write(/var/**)",
+      "Read(**/.env*)"
+    ]
+  }
+}

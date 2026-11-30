@@ -1,4 +1,4 @@
-# Config for local Wordpress development with Docker, XDebug, and VSCode
+# Config for local Wordpress development with Docker, XDebug, VSCode or Devin
 
 Development only! Don't use insecure credentials in production.
 
@@ -54,3 +54,25 @@ composer lint:php:fix -- <path>
 npm run lint:css -- "<path>/**/*.{css,scss}"
 npm run lint:js -- "<path>/**/*.js"
 ```
+
+## Devin container
+
+Devin container config is in `.devcontainer/`.
+
+The container mounts only the workspace, at `/var/www/html`. It is not on the compose network, so `db` and the site are unreachable from inside it, and it has no access to `$HOME`, SSH keys, or the docker socket.
+
+Image contains PHP, Node, Git, `phpcs` and Devin CLI, but not Cypress which should be run on the host.
+
+### Authentication
+
+In Devin, open the workspace root and pick **Dev Containers: Reopen in Container**. The first session needs a login inside the container:
+
+```
+devin auth login --force-manual-token-flow
+```
+
+The Devin login will then be stored in a `devin-auth` volume on the host.
+
+### Deny list
+
+`.devin/config.json` applies to both container and host.
