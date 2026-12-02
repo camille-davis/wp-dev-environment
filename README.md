@@ -1,4 +1,4 @@
-# Config for local Wordpress development with Docker, XDebug, VSCode or Devin
+# Config for a containerized WordPress dev environment with Xdebug + Devin agent container with Cypress
 
 Development only! Don't use insecure credentials in production.
 
@@ -61,7 +61,7 @@ Devin container config is in `.devcontainer/`.
 
 The container mounts only the workspace, at `/var/www/html`. It is not on the compose network, so `db` and the site are unreachable from inside it, and it has no access to `$HOME`, SSH keys, or the docker socket.
 
-Image contains PHP, Node, Git, `phpcs` and Devin CLI, but not Cypress which should be run on the host.
+Image contains PHP, Node, Git, `phpcs`, Chrome and Cypress.
 
 ### Authentication
 
@@ -73,6 +73,16 @@ devin auth login --force-manual-token-flow
 
 The Devin login will then be stored in a `devin-auth` volume on the host.
 
+WordPress redirects to `localhost:8081`, which inside the container is the container itself. `postStartCommand` starts a `socat` forwarder so the host site is reachable at `localhost:8081` from inside — for `curl` and Cypress. Change the port in both places if your compose file uses another one.
+
 ### Deny list
 
 `.devin/config.json` applies to both container and host.
+
+### End-to-end tests
+
+From the theme directory inside the container:
+
+```
+CYPRESS_BASE_URL=http://localhost:8081 npm run cy:run
+```

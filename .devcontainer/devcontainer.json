@@ -6,7 +6,14 @@
   "workspaceMount": "source=${localWorkspaceFolder},target=/var/www/html,type=bind",
   "workspaceFolder": "/var/www/html",
   "remoteUser": "agent",
+  "runArgs": [
+    "--add-host=host.docker.internal:host-gateway"
+  ],
+  "postStartCommand": "nohup socat TCP-LISTEN:8081,fork,reuseaddr TCP:host.docker.internal:8081 >/dev/null 2>&1 &",
   "mounts": [
     "source=devin-auth,target=/home/agent/.config/devin,type=volume"
-  ]
+  ],
+  "remoteEnv": {
+    "ELECTRON_RUN_AS_NODE": ""
+  }
 }

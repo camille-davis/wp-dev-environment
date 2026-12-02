@@ -1,18 +1,31 @@
 FROM php:8.3-cli
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-      git curl ca-certificates unzip libonig-dev nodejs npm \
+      git curl ca-certificates unzip libonig-dev nodejs npm gnupg socat \
     && docker-php-ext-install mbstring \
     && rm -rf /var/lib/apt/lists/*
 
+RUN install -d -m 0755 /etc/apt/keyrings \
+    && curl -fsSL https://dl.google.com/linux/linux_signing_key.pub \
+       | gpg --dearmor -o /etc/apt/keyrings/google-chrome.gpg \
+    && echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/google-chrome.gpg] http://dl.google.com/linux/chrome/deb/ stable main" \
+       > /etc/apt/sources.list.d/google-chrome.list \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends \
+       google-chrome-stable fonts-liberation libgbm1 libxss1 libasound2 \
+       libnss3 libgtk-3-0 libxtst6 xvfb xauth \
+    && rm -rf /var/lib/apt/lists/*
+
 RUN useradd -m -u 1000 -s /bin/bash agent \
-    && mkdir -p /home/agent/.config/devin \
-    && chown -R agent:agent /home/agent
+    && mkdir -p /home/agent/.config/devin /opt/cypress \
+    && chown -R agent:agent /home/agent /opt/cypress
 
 USER agent
 WORKDIR /home/agent
 ENV PATH="/home/agent/.local/bin:$PATH"
+ENV CYPRESS_CACHE_FOLDER=/opt/cypress
 RUN (curl -fsSL https://cli.devin.ai/install.sh | bash || true) \
     && test -x /home/agent/.local/bin/devin
+RUN npx --yes cypress@16.3.0 install
 
 WORKDIR /var/www/html
