@@ -7,8 +7,7 @@
   "workspaceFolder": "/var/www/html",
   "remoteUser": "agent",
   "runArgs": [
-    "--add-host=host.docker.internal:host-gateway",
-    "--group-add=33"
+    "--add-host=host.docker.internal:host-gateway"
   ],
   "postStartCommand": "nohup socat TCP-LISTEN:8081,fork,reuseaddr TCP:host.docker.internal:8081 >/dev/null 2>&1 &",
   "mounts": [
