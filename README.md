@@ -59,6 +59,8 @@ npm run lint:js -- "<path>/**/*.js"
 
 Devin container config is in `.devcontainer/`.
 
+`--group-add=33` puts the agent in the `http` group, so it can write to `wp-content` (`http:http`, group-write).
+
 The container mounts only the workspace, at `/var/www/html`. It is not on the compose network, so `db` and the site are unreachable from inside it, and it has no access to `$HOME`, SSH keys, or the docker socket.
 
 Image contains PHP, Node, Git, `phpcs`, Chrome and Cypress.
@@ -78,6 +80,8 @@ WordPress redirects to `localhost:8081`, which inside the container is the conta
 ### Deny list
 
 `.devin/config.json` applies to both container and host.
+
+Note that bypass mode overrides deny list.
 
 ### End-to-end tests
 
